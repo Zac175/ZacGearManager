@@ -3,7 +3,8 @@
 ## Notes: Gear sets with buttons and character-sheet menus, automatic sets by stance, form or spec, trinket auto-swap and a repair reminder. Sleeps while Readycheck is switched on: Readycheck has all of this built in, and your sets carry over.
 ## Author: Zac
 ## X-Website: https://zacaddons.com/
-## Version: 1.0.0
+## X-Curse-Project-ID: 1838375
+## Version: 1.0.1
 ## IconTexture: Interface\Icons\INV_Chest_Plate16
 ## SavedVariables: ZacGearManagerDB
 ## X-Category: Bags & Inventory

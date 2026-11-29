@@ -1,3 +1,6 @@
+v1.0.1
+- Now on CurseForge.
+
 v1.0.0
 - First release: Readycheck's gear manager by itself.
 - Gear sets, buttons you can dock, automatic sets, trinket auto-swap, speed swaps, hotswap and the repair reminder.
