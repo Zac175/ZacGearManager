@@ -4,7 +4,7 @@
 ## Author: Zac
 ## X-Website: https://zacaddons.com/
 ## X-Curse-Project-ID: 1838375
-## Version: 1.0.2
+## Version: 1.0.3
 ## IconTexture: Interface\Icons\INV_Chest_Plate16
 ## SavedVariables: ZacGearManagerDB
 ## X-Category: Bags & Inventory
@@ -61,6 +61,7 @@ UI\Framework\UIF_Widgets.lua
 UI\Framework\UIF_Sliders.lua
 UI\Framework\UIF_Anim.lua
 UI\Framework\UIF_Glow.lua
+UI\Framework\UIF_ButtonLook.lua
 UI\Framework\UIF_Dialogs.lua
 UI\Framework\UIF_Pickers.lua
 UI\Framework\UIF_Custom.lua
