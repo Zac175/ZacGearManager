@@ -8,6 +8,8 @@ Type `/zgm` to open it.
 
 - **Gear sets** with buttons you can put anywhere and dock together, and menus on the character sheet's slots.
 - **Automatic sets** by stance, form or spec.
+- **Lazy mode**: a boss set and a trash set. Targeting a boss in any raid puts the boss set on; the trash set goes
+  back on after the fight.
 - **Trinket auto-swap** by priority.
 - **Speed swaps and hotswap macros**: `/zgm equip(Item,slot)` and `/zgm gearset <name>` work in macros and queue in combat.
 - **Repair reminder.**

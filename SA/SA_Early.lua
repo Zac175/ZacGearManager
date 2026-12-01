@@ -4,7 +4,7 @@ if ZacGearManagerDormant then return end ---------------------------------------
 -- of the core that walk them at load find them empty.
 ------------------------------------------------------------------------
 local RC = _G.ZacGearManager
-RC.STANDALONE = { id = "gear", title = "Zac's Gear Manager", version = "1.0.1" }
+RC.STANDALONE = { id = "gear", title = "Zac's Gear Manager", version = "1.0.2" }
 RC.potionData, RC.potionItemIds, RC.potionSpellIds = {}, {}, {}
 RC.raidConsumables = {}
 function RC:ApplyConsumableFlavor() end

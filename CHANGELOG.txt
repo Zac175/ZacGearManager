@@ -1,3 +1,7 @@
+v1.0.2
+- Lazy mode: pick a boss set and a trash set. In any raid, targeting a boss puts the boss set on, and the trash
+  set goes back on after the fight.
+
 v1.0.1
 - Now on CurseForge.
 
