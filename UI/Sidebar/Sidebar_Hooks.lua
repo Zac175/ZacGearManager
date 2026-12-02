@@ -199,6 +199,7 @@ C_Timer.After(0.5, function()
                 { cmd = "/rc minimap",                  desc = RCL["Toggle the minimap button (/zgm show, /zgm hide, /zgm reset position)"] },
                 { cmd = "/rc move | /rc moveui | /rc unlock", desc = RCL["Unlock frames for repositioning"] },
                 { cmd = "/rc lock",                     desc = RCL["Lock all frames in place"] },
+                { cmd = "/rc raid",                     desc = RCL["Raid gear check: everyone's item level, missing enchants and empty slots in one window"] },
                 { cmd = "/rc mesh",                     desc = RCL["Print mesh sync status"] },
                 { cmd = "/rc flavor",                   desc = RCL["Show which game version Gear Manager runs as and what it switches off there"] },
             },

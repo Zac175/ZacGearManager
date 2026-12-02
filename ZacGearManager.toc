@@ -4,7 +4,7 @@
 ## Author: Zac
 ## X-Website: https://zacaddons.com/
 ## X-Curse-Project-ID: 1838375
-## Version: 1.0.3
+## Version: 1.0.4
 ## IconTexture: Interface\Icons\INV_Chest_Plate16
 ## SavedVariables: ZacGearManagerDB
 ## X-Category: Bags & Inventory
@@ -85,6 +85,7 @@ UI\Pages\Equipment\Equip_TrinketQueues.lua
 UI\Pages\Equipment\Equip_GMConfig.lua
 UI\Pages\Equipment\Equip_AutoSets.lua
 UI\Pages\Equipment\Equip_Lazy.lua
+UI\Pages\Equipment\Equip_Situations.lua
 UI\Pages\Equipment\Equip_SetEditor.lua
 UI\Raids\Raids_Base.lua
 UI\Raids\Raids_Equipment.lua
@@ -130,6 +131,7 @@ Gear\Manager\GM_Sets.lua
 Gear\Manager\GM_Runtime.lua
 Gear\Manager\GM_AutoSets.lua
 Gear\Manager\GM_Lazy.lua
+Gear\Manager\GM_Situations.lua
 Gear\Manager\GearManagerConfig.lua
 Gear\IconPicker.lua
 Gear\Hotswap.lua

@@ -1,3 +1,8 @@
+v1.0.4
+- Riding & resting: pick a gear set for riding, drinking, instances or resting. It goes on by itself, and what
+  you wore before goes back on after.
+- The gear buttons no longer draw over an open window (the game's options, bags, other addons' windows).
+
 v1.0.3
 - The gear buttons can wear the game's own button look instead of the flat one: Appearance > On-screen buttons.
 
