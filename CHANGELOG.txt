@@ -1,3 +1,10 @@
+v1.0.5
+- Move mode: lock a frame so it cannot be moved by accident.
+- Move mode: Ctrl+click to pick several frames, then line them up, space them out, lock them or drag them together.
+- Move mode: save whole layouts by name, and load, rename or delete them.
+- Move mode: Redo next to Undo (Ctrl+Y or Ctrl+Shift+Z), and double-click a frame to open its settings without
+  leaving move mode.
+
 v1.0.4
 - Riding & resting: pick a gear set for riding, drinking, instances or resting. It goes on by itself, and what
   you wore before goes back on after.

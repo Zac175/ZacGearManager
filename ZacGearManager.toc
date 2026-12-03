@@ -4,7 +4,7 @@
 ## Author: Zac
 ## X-Website: https://zacaddons.com/
 ## X-Curse-Project-ID: 1838375
-## Version: 1.0.4
+## Version: 1.0.5
 ## IconTexture: Interface\Icons\INV_Chest_Plate16
 ## SavedVariables: ZacGearManagerDB
 ## X-Category: Bags & Inventory
