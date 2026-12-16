@@ -1,3 +1,13 @@
+v1.0.6
+- Opening the game's Edit Mode no longer opens the gear manager's move mode with it. Use /zgm move.
+- On-use gear swaps: Gnomish Battle Chicken and Arcanite Dragonling. Tick one and its slot goes back to the
+  trinket worn before as soon as it is used (after the fight, if used in one).
+- Trinket auto-swap next to TrinketMenu: if TrinketMenu's Auto queue is on for a trinket slot, the gear manager
+  leaves that slot to it and says so, instead of quietly stopping.
+- Weapon skill warning: a fist weapon was said to be never learned. Fist weapons use your Unarmed skill, and that
+  is what is checked now.
+- WoW Forever: a Lua error that could keep repeating in fights.
+
 v1.0.5
 - Move mode: lock a frame so it cannot be moved by accident.
 - Move mode: Ctrl+click to pick several frames, then line them up, space them out, lock them or drag them together.

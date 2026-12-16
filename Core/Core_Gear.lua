@@ -9,6 +9,7 @@ if ZacGearManagerDormant then return end ---------------------------------------
 ------------------------------------------------------------------------
 local CP = ZacGearManager.Compat
 local GetItemInfo = GetItemInfo or CP.GetItemInfo
+local GetItemInfoInstant = GetItemInfoInstant or CP.GetItemInfoInstant
 local GetItemCount = GetItemCount or CP.GetItemCount
 
 local pairs, ipairs, type, tostring, tonumber = pairs, ipairs, type, tostring, tonumber
@@ -253,6 +254,49 @@ function RC:EquipGearSet(setName)
     end
 
     return false
+end
+
+-- WHICH WEAPONS TAKE A STONE OR AN OIL (2026-12-14, Jbh on WoW Forever:
+-- "wizard oil still not there ... would it matter that its a 2h?"). Asked
+-- by the game's own weapon-type number, never by the type's name: the
+-- name is in the client's language, so a test for "sword" found nothing on
+-- a German or French client, and the English name of a staff's type is
+-- "Staves", which a test for "staff" never matched - a caster with a
+-- staff got no weapon button at all, so no way to put an oil on.
+-- Main hand (and a weapon carried in the bags): axes, maces and swords of
+-- either size, polearms, staves, fist weapons, daggers. Off hand: the
+-- one-handed ones. Not bows, guns, crossbows, wands, thrown weapons,
+-- fishing poles or shields.
+local STONE_MAIN = { [0] = true, [1] = true, [4] = true, [5] = true, [6] = true, [7] = true, [8] = true,
+                     [10] = true, [13] = true, [15] = true }
+local STONE_OFF = { [0] = true, [4] = true, [7] = true, [13] = true, [15] = true }
+-- item: an item id or link. hand: "offhand", or anything else for the main hand.
+function RC:WeaponTakesStone(item, hand)
+    if not item then return false end
+    local _, _, _, _, _, classID, subclassID = GetItemInfoInstant(item)
+    if classID ~= 2 or not subclassID then return false end
+    if hand == "offhand" then return STONE_OFF[subclassID] == true end
+    return STONE_MAIN[subclassID] == true
+end
+
+-- TrinketMenu (another addon) has an automatic queue of its own for each
+-- trinket slot. Two addons cannot both run a slot: each undoes the
+-- other's swap. This reads how TrinketMenu is set - and changes nothing
+-- of its: whether it is loaded, and whether its Auto queue is running the
+-- top (13) and the bottom (14) trinket slot right now (on and not paused).
+function RC:TrinketMenuState()
+    local tm = _G.TrinketMenu
+    local loaded = type(tm) == "table"
+        or (C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("TrinketMenu"))
+        or (IsAddOnLoaded and IsAddOnLoaded("TrinketMenu"))
+    if not loaded then return false, false, false end
+    local q = _G.TrinketMenuQueue
+    local on = type(q) == "table" and type(q.Enabled) == "table" and q.Enabled or nil
+    local paused = type(tm) == "table" and type(tm.PausedQueue) == "table" and tm.PausedQueue or nil
+    local function Runs(which)
+        return (on and on[which] and not (paused and paused[which])) and true or false
+    end
+    return true, Runs(0), Runs(1)
 end
 
 function RC:FastEquipItem(item, invSlot)
