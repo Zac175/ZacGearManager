@@ -1,3 +1,9 @@
+v1.0.7
+- Trinket auto-swap: a trinket you put on yourself is no longer swapped back. An on-use one stays until you've used it.
+- Boss gear: a boss's after-kill trinket now stays on for the next boss.
+- After a kill: gear you change yourself is no longer swapped back.
+- After a kill: a trinket or item you don't carry is skipped, with no warning or retries.
+
 v1.0.6
 - Opening the game's Edit Mode no longer opens the gear manager's move mode with it. Use /zgm move.
 - On-use gear swaps: Gnomish Battle Chicken and Arcanite Dragonling. Tick one and its slot goes back to the

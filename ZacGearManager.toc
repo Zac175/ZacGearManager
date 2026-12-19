@@ -4,7 +4,7 @@
 ## Author: Zac
 ## X-Website: https://zacaddons.com/
 ## X-Curse-Project-ID: 1838375
-## Version: 1.0.6
+## Version: 1.0.7
 ## IconTexture: Interface\Icons\INV_Chest_Plate16
 ## SavedVariables: ZacGearManagerDB
 ## X-Category: Bags & Inventory
@@ -98,6 +98,7 @@ UI\SwapToast.lua
 Systems\FontSystem.lua
 Systems\BagIndex.lua
 Systems\EquipEngine.lua
+Systems\GearHands.lua
 Systems\AuraIndex.lua
 Systems\SpecDetection.lua
 Systems\RaidData\RaidConfigs.lua
