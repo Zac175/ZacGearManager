@@ -1,3 +1,7 @@
+v1.0.9
+- Changing to a gear set with a different kind of ammo gave an error, and the rest of the set did not go on.
+- The "loaded" line in chat shows once after an install or an update, not at every login.
+
 v1.0.8
 - Gear swaps are much faster: a set, a hotswap or an after-kill swap goes on as soon as the game has finished the
   last move, instead of waiting out fixed delays.

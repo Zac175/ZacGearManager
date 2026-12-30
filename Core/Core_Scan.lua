@@ -144,6 +144,17 @@ end
 -- one frame. Any config save triggered by that startup work in the first
 -- 8s is deferred to _startupDirty and flushed once as a single save
 -- instead of one write per system that finished initializing.
+-- True on the first login of this account on this version (and it is
+-- written down then): ZacGearManagerDB.account.loginLinesVersion.
+function RC:LoginLinesDue()
+    if type(ZacGearManagerDB) ~= "table" then return true end
+    if type(ZacGearManagerDB.account) ~= "table" then ZacGearManagerDB.account = {} end
+    local acct = ZacGearManagerDB.account
+    if acct.loginLinesVersion == self.version then return false end
+    acct.loginLinesVersion = self.version
+    return true
+end
+
 function RC:OnEnable()
     RC._startupPhase = true
     RC._startupDirty = false
@@ -166,10 +177,18 @@ function RC:OnEnable()
     self.db.enabled = true
     self:DebugPrint("FORCED ENABLED in OnEnable - db.enabled = " .. tostring(self.db.enabled), "config")
 
-    if self.isWarrior then
-        self:Print(self:BrandColorCode() .. "v" .. self.version .. RCL["|r loaded! Use |cFF00FF00/zgm|r to open config"])
-    else
-        self:Print(self:BrandColorCode() .. "v" .. self.version .. RCL["|r loaded! Use |cFF00FF00/zgm|r to open config"])
+    -- THE LOGIN LINE, ONCE PER VERSION (2026-12-27, Zac: "only show the
+    -- login messages on new versions installed then never again until the
+    -- next version"). It prints on the first login after an install or an
+    -- update, on any character of the account, and stays out of the chat
+    -- after that. What asks for something (the /reload below, an error)
+    -- still prints.
+    if self:LoginLinesDue() then
+        if self.isWarrior then
+            self:Print(self:BrandColorCode() .. "v" .. self.version .. RCL["|r loaded! Use |cFF00FF00/zgm|r to open config"])
+        else
+            self:Print(self:BrandColorCode() .. "v" .. self.version .. RCL["|r loaded! Use |cFF00FF00/zgm|r to open config"])
+        end
     end
 
     do
